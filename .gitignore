@@ -1,1 +1,24 @@
+# Compiled class files and build output
+*.class
+out/
+bin/
+build/
+target/
+
+# Dependencies downloaded locally (CI uses libs/)
 lib/
+libs/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*~

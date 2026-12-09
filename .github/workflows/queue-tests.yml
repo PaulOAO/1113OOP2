@@ -22,14 +22,15 @@ jobs:
 
       - name: Download JUnit and Run Tests
         run: |
-          # 建立 lib 目錄並下載 JUnit 5 Console 版本
-          mkdir -p libs
+          # 建立 libs 目錄並下載 JUnit Platform Console Standalone（含 JUnit 4 Vintage）
+          mkdir -p libs out
           curl -L -o libs/junit-platform-console-standalone.jar \
             https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.10.2/junit-platform-console-standalone-1.10.2.jar
 
-          # 編譯所有 .java 檔案
-          javac -cp "libs/junit-platform-console-standalone.jar:." *.java
+          # 編譯 src 與 test（套件 queue，class 輸出到 out/）
+          javac -cp "libs/junit-platform-console-standalone.jar" -d out \
+            src/queue/*.java test/queue/*.java
 
           # 執行所有測試
           java -jar libs/junit-platform-console-standalone.jar \
-            -cp "libs/junit-platform-console-standalone.jar:." --scan-classpath
+            -cp "libs/junit-platform-console-standalone.jar:out" --scan-classpath
